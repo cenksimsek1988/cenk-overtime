@@ -147,7 +147,7 @@ has 'the lawyer email comes back' 'jo@example.com' "$W/out"
 check 'another job end without --old is refused (exit 3)' 3 pl set employment.acme-2021.end '"2024-07"'
 check 'the right --old changes it' 0 pl set employment.acme-2021.end '"2024-07"' --old '"2024-06"'
 json 'history keeps the earlier job end' "$P" '[h["old"] for h in d["history"]] == ["2024-06"]'
-check 'a cenk-overtime setting without --yes is refused' 1 pl set settings.cenk-overtime.send_mode '"confirm"'
+check 'a setting without --yes is refused' 1 pl set settings.consent.optional true
 json 'the profile holds no address' "$P" '"address" not in d.get("person", {})'
 
 # --- moving a case: compare-and-set, as start does it ---
