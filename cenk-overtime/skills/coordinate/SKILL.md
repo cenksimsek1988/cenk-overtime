@@ -9,8 +9,8 @@ The coordinator keeps the case list and one session per case; the case work itse
 
 ## First
 
-1. Check cenk-base (Bash tool): `CENK_BASE` set and `"$CENK_BASE/references/coordinator.md"` a file. `CENK_BASE` unset: tell the person a part this plugin needs is missing and give `claude plugin install cenk-overtime@<marketplace>`, then a new session. The file missing (cenk-base older than 0.2.0): `claude plugin update cenk-base@cenk`, then a new session. Stop until it is there.
-2. Read the shared coordinator rules, `$CENK_BASE/references/coordinator.md`: one coordinator, titles, briefs, questions, messages, hand-off files, archiving. This skill adds only the cases.
+1. Check cenk-base (Bash tool): `CENK_BASE` set, `"$CENK_BASE/references/coordinator.md"` and `"$CENK_BASE/rules/common.md"` files. `CENK_BASE` unset: tell the person a part this plugin needs is missing and give `claude plugin install cenk-overtime@<marketplace>`, then a new session. A file missing (cenk-base older than 0.8.0): `claude plugin update cenk-base@cenk`, then a new session. Stop until it is there.
+2. Read both: `rules/common.md`, the rules every cenk plugin shares, and the shared coordinator rules, `references/coordinator.md`: one coordinator, titles, briefs, questions, messages, hand-off files, archiving. This skill adds only the cases.
 3. Find this session's plugin entry: `claude plugin list --json`, the `cenk-overtime@<marketplace>` entry whose `projectPath` is this folder, else the one at user scope. Take the title (the app's session-title tool) by it: with `readFromFolder` (loaded from a source folder: the plugin's developer) "Coordinator · cenk-overtime", else "Overtime coordinator".
 4. The folder: any folder the person picks, never a case folder or the folder that holds the cases. Example: a folder in Documents, or the plugin's own repository for its developer.
 5. Run `python -I "$CENK_BASE/lib/profile.py" home` for the cenk folder; nothing usable: send the person to `/cenk-overtime:start`, which creates the profile, and stop.

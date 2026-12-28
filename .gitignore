@@ -1,2 +1,5 @@
 # The .plugin zip is built from cenk-overtime/ and attached to GitHub releases, not committed.
 *.plugin
+
+# This computer's own Claude Code settings.
+.claude/*.local.json

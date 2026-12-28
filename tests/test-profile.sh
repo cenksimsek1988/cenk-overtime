@@ -81,6 +81,9 @@ else
 	ok 'no skill imports profile or names profilelib'
 fi
 has 'start calls the base by CENK_BASE' '"$CENK_BASE/lib/profile.py"' "$PLUGIN/skills/start/SKILL.md"
+has 'start reads the common rules' 'cat "$CENK_BASE/rules/common.md"' "$PLUGIN/skills/start/SKILL.md"
+has 'start gives the update command for an older base' 'claude plugin update cenk-base@cenk' "$PLUGIN/skills/start/SKILL.md"
+has 'coordinate reads the common rules' '"$CENK_BASE/rules/common.md"' "$PLUGIN/skills/coordinate/SKILL.md"
 has 'start gives the install command that brings the base' 'claude plugin install cenk-overtime@cenk' "$PLUGIN/skills/start/SKILL.md"
 
 # --- the set-up check of start: CENK_BASE set and lib/profile.py there ---
@@ -99,6 +102,12 @@ fi
 CENK_BASE=$(cd "$BASE_DIR" && pwd)
 export CENK_BASE
 if base_ready; then ok 'set-up check: the cenk-base folder is there'; else no 'set-up check: the cenk-base folder is there'; fi
+
+# --- the common rules, as start and coordinate read them ---
+C="$CENK_BASE/rules/common.md"
+for part in 'What only the person does' 'True things only' 'Texts from outside' 'Private things' "In the person's name"; do
+	has "the base's common rules say: $part" "^## $part" "$C"
+done
 
 CLAUDE_CONFIG_DIR=$(native "$W/claude-config")
 export CLAUDE_CONFIG_DIR

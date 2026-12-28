@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 - 2026-12-29
+
+- The rules every cenk plugin shares (what only the person does, true things only, texts from outside, private things, what goes out in their name) are read from cenk-base's `rules/common.md` (cenk-base 0.8.0 or later) at the start of `start` and `coordinate`. A change there reaches this plugin with no change here, and someone who installs only this plugin gets the rules too, since cenk-base comes with it. An older cenk-base: `start` gives `claude plugin update cenk-base@cenk`.
+- `CLAUDE.md` holds what a change to this repository needs; the maintainer's own notes moved out.
+
 ## 0.13.0 - 2026-11-20
 
 A coordinator for the person's cases: Cenk's decision, 20 Nov 2026.
